@@ -185,7 +185,7 @@ export function ComparisonLinesTable({
         cell: ({ row }) => {
           const desc = row.original.description ?? "Descrizione non indicata";
           return (
-            <div className="max-w-[132px]">
+            <div className="max-w-[148px] xl:max-w-[196px]">
               <div className="truncate font-medium text-[var(--color-ink-primary)]" title={desc}>
                 {desc}
               </div>
@@ -534,7 +534,7 @@ export function ComparisonLinesTable({
                         <button
                           type="button"
                           onClick={header.column.getToggleSortingHandler()}
-                          className="inline-flex items-center gap-1 hover:text-[var(--color-ink-primary)] cursor-pointer"
+                          className="inline-flex min-h-6 items-center gap-1 rounded px-0.5 hover:text-[var(--color-ink-primary)] cursor-pointer"
                         >
                           {flexRender(header.column.columnDef.header, header.getContext())}
                           {sorted === "asc" ? (
@@ -584,9 +584,9 @@ export function ComparisonLinesTable({
                       className={cn(
                         "cursor-pointer transition-colors focus-visible:bg-[var(--color-brand-soft)]/70 focus-visible:outline-none",
                         isSelected
-                          ? "bg-[var(--color-brand-soft)]/60"
+                          ? "bg-[var(--color-brand-soft)]/60 shadow-[inset_3px_0_0_var(--color-brand)]"
                           : line.status === "DISCREPANCY" || line.status === "ERROR"
-                            ? "hover:bg-[var(--color-danger-bg)]/30"
+                            ? "hover:bg-[var(--color-danger-bg)]/35"
                             : line.status === "REVIEW_REQUIRED"
                               ? "hover:bg-[var(--color-warning-bg)]/35"
                               : "hover:bg-[var(--color-surface-hover)]"

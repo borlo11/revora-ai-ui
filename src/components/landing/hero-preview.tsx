@@ -20,7 +20,7 @@ export function HeroPreview() {
   const selectedLine = data.lines.find((l) => l.id === selectedId) ?? data.lines[0];
 
   return (
-    <div className="rounded-2xl border border-[var(--color-border-default)] bg-[var(--color-surface)] shadow-[0_12px_36px_-12px_rgba(17,24,39,0.12)] overflow-hidden">
+    <div className="rounded-2xl border border-[var(--color-border-default)] bg-[var(--color-surface)] shadow-[var(--shadow-elevated)] overflow-hidden">
       {/* Window chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-default)] bg-[var(--color-canvas)] px-4 py-2.5">
         <div className="flex items-center gap-2 min-w-0">
@@ -87,11 +87,18 @@ export function HeroPreview() {
                   return (
                     <tr
                       key={line.id}
+                      tabIndex={0}
                       onClick={() => setSelectedId(line.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelectedId(line.id);
+                        }
+                      }}
                       className={cn(
-                        "cursor-pointer transition-colors",
+                        "cursor-pointer transition-colors focus-visible:bg-[var(--color-brand-soft)]/70 focus-visible:outline-none",
                         active
-                          ? "bg-[var(--color-brand-soft)]/70"
+                          ? "bg-[var(--color-brand-soft)]/70 shadow-[inset_3px_0_0_var(--color-brand)]"
                           : "hover:bg-[var(--color-surface-hover)]"
                       )}
                     >
@@ -259,7 +266,7 @@ export function HeroPreview() {
             </span>
             <Link
               href="/comparisons/cmp_001"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-brand)] hover:underline"
+              className="inline-flex min-h-6 items-center gap-1 rounded px-1.5 text-xs font-semibold text-[var(--color-brand)] transition-colors hover:bg-[var(--color-brand-soft)]"
             >
               Apri analisi completa
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

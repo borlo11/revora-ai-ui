@@ -67,7 +67,7 @@ export function TimeSavingsCalculator() {
                 step={10}
                 value={confirmationsPerMonth}
                 onChange={(e) => setConfirmationsPerMonth(Number(e.target.value))}
-                className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--color-surface-subtle)] accent-[var(--color-brand)]"
+                className="revora-range mt-1.5 h-6 w-full cursor-pointer"
               />
               <div className="mt-1 flex justify-between text-[11px] tabular-nums text-[var(--color-ink-muted)]">
                 <span>20</span>
@@ -93,7 +93,7 @@ export function TimeSavingsCalculator() {
                 step={1}
                 value={avgLinesPerOrder}
                 onChange={(e) => setAvgLinesPerOrder(Number(e.target.value))}
-                className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--color-surface-subtle)] accent-[var(--color-brand)]"
+                className="revora-range mt-1.5 h-6 w-full cursor-pointer"
               />
               <div className="mt-1 flex justify-between text-[11px] tabular-nums text-[var(--color-ink-muted)]">
                 <span>2</span>
@@ -119,7 +119,7 @@ export function TimeSavingsCalculator() {
                 step={1}
                 value={manualMinutesPerDoc}
                 onChange={(e) => setManualMinutesPerDoc(Number(e.target.value))}
-                className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--color-surface-subtle)] accent-[var(--color-brand)]"
+                className="revora-range mt-1.5 h-6 w-full cursor-pointer"
               />
               <div className="mt-1 flex justify-between text-[11px] tabular-nums text-[var(--color-ink-muted)]">
                 <span>3 min</span>
@@ -131,7 +131,7 @@ export function TimeSavingsCalculator() {
         </CardContent>
       </Card>
 
-      <Card className="lg:col-span-5 bg-[var(--color-inverse)] text-white border-[var(--color-inverse)]">
+      <Card className="lg:col-span-5 bg-[var(--color-inverse)] text-white border-[var(--color-border-strong)] shadow-[var(--shadow-elevated)]">
         <CardContent className="flex h-full flex-col justify-between p-6">
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-slate-300">

@@ -240,7 +240,7 @@ export default function ComparePage() {
 
       {/* Mode Banner */}
       {mode === "demo" ? (
-        <DemoDataNotice detail="In Modalità Demo puoi testare i 3 scenari di esempio dichiaratamente sintetici. Per analizzare documenti reali caricati dal computer, passa a Live Locale o Pilot con il backend attivo sulla porta 18311." />
+        <DemoDataNotice detail={`In Modalità Demo puoi testare i 3 scenari di esempio dichiaratamente sintetici. Per analizzare documenti reali caricati dal computer, passa a Live Locale o Pilot con il backend attivo (${apiBaseUrl}).`} />
       ) : backendHealth.state === "offline" ? (
         <BackendOfflinePanel
           title="Backend locale non rilevato per il caricamento live"

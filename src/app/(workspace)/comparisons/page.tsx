@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight, ChevronLeft, ChevronRight, FileDiff, Search } from "lucide-react";
 import { BackendOfflinePanel } from "@/components/compare/backend-offline-panel";
+import { ReviewDecisionTag } from "@/components/dashboard/review-decision-tag";
 import { DemoDataNotice } from "@/components/status/demo-data-notice";
 import { StatusBadge } from "@/components/status/status-badge";
 import { Alert } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -16,8 +16,8 @@ import { procurementApi } from "@/lib/api/client";
 import {
   formatDateTime,
   formatExactMoney,
-  REVIEW_STATUS_LABELS,
 } from "@/lib/presentation/formatters";
+import { resolveReviewDecision } from "@/lib/presentation/review-state";
 import { useApp } from "@/lib/state/app-context";
 import type { ComparisonListResponse, ComparisonStatus, ReviewDecision } from "@/lib/types/api";
 import { cn } from "@/lib/utils";
@@ -145,7 +145,9 @@ function ComparisonsContent() {
       .filter((rec) => {
         const c = rec.data;
         const supplierLabel = c.supplier_name ?? "Fornitore non indicato";
+        const resolvedReview = resolveReviewDecision(c.comparison_id, mode, null);
         if (statusFilter !== "ALL" && c.status !== statusFilter) return false;
+        if (reviewFilter !== "ALL" && (resolvedReview ?? "PENDING") !== reviewFilter) return false;
         if (supplierFilter !== "ALL" && supplierLabel !== supplierFilter) return false;
         if (q) {
           const hit =
@@ -168,7 +170,7 @@ function ComparisonsContent() {
         confirmation_number: rec.data.confirmation_number,
         supplier_name: rec.data.supplier_name,
         status: rec.data.status,
-        review_status: null as ReviewDecision | null,
+        review_status: resolveReviewDecision(rec.data.comparison_id, mode, null),
         total_lines: rec.data.summary.total_lines,
         matched_lines: rec.data.summary.matched_lines,
         discrepancy_lines: rec.data.summary.discrepancy_lines,
@@ -177,7 +179,7 @@ function ComparisonsContent() {
         currency: rec.data.currency,
         createdAt: rec.createdAt,
       }));
-  }, [useServer, serverData, activeComparisons, query, statusFilter, supplierFilter]);
+  }, [useServer, serverData, activeComparisons, query, statusFilter, reviewFilter, supplierFilter, mode]);
 
   const handleOpenById = (e: React.FormEvent) => {
     e.preventDefault();
@@ -291,21 +293,19 @@ function ComparisonsContent() {
                 </select>
               ) : null}
 
-              {isBackendMode ? (
-                <select
-                  aria-label="Filtra per revisione umana"
-                  data-testid="history-review-filter"
-                  value={reviewFilter}
-                  onChange={(e) => setReviewFilter(e.target.value as "ALL" | ReviewDecision)}
-                  className="h-9 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-surface)] px-2.5 text-xs text-[var(--color-ink-primary)] focus:border-[var(--color-brand)] focus:outline-none cursor-pointer"
-                >
-                  <option value="ALL">Tutte le revisioni</option>
-                  <option value="PENDING">In attesa</option>
-                  <option value="CONFIRMED">Confermato</option>
-                  <option value="DISPUTED">Contestato</option>
-                  <option value="NEEDS_INFO">Richiesti chiarimenti</option>
-                </select>
-              ) : null}
+              <select
+                aria-label="Filtra per revisione umana"
+                data-testid="history-review-filter"
+                value={reviewFilter}
+                onChange={(e) => setReviewFilter(e.target.value as "ALL" | ReviewDecision)}
+                className="h-9 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-surface)] px-2.5 text-xs text-[var(--color-ink-primary)] focus:border-[var(--color-brand)] focus:outline-none cursor-pointer"
+              >
+                <option value="ALL">Tutte le revisioni</option>
+                <option value="PENDING">In attesa</option>
+                <option value="CONFIRMED">Approvato</option>
+                <option value="DISPUTED">Contestato</option>
+                <option value="NEEDS_INFO">Info richieste</option>
+              </select>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -371,8 +371,8 @@ function ComparisonsContent() {
                 <th className="px-4 py-3">Ordine</th>
                 <th className="px-4 py-3">Conferma</th>
                 <th className="px-4 py-3">Fornitore</th>
-                <th className="px-4 py-3">Stato</th>
-                {useServer ? <th className="px-4 py-3">Revisione</th> : null}
+                <th className="px-4 py-3">Esito auto</th>
+                <th className="px-4 py-3">Revisione</th>
                 <th className="px-4 py-3 text-right">Righe (Conf. / Anom. / Ver.)</th>
                 <th className="px-4 py-3 text-right">Incremento prezzo</th>
                 <th className="px-4 py-3">Data</th>
@@ -382,13 +382,13 @@ function ComparisonsContent() {
             <tbody className="divide-y divide-[var(--color-border-subtle)] bg-[var(--color-surface)]">
               {loading && rows.length === 0 ? (
                 <tr>
-                  <td colSpan={useServer ? 9 : 8} className="px-4 py-12 text-center text-xs text-[var(--color-ink-secondary)]">
+                  <td colSpan={9} className="px-4 py-12 text-center text-xs text-[var(--color-ink-secondary)]">
                     Caricamento storico dal backend locale...
                   </td>
                 </tr>
               ) : rows.length === 0 ? (
                 <tr>
-                  <td colSpan={useServer ? 9 : 8} className="px-4 py-12 text-center text-xs text-[var(--color-ink-secondary)]">
+                  <td colSpan={9} className="px-4 py-12 text-center text-xs text-[var(--color-ink-secondary)]">
                     Nessun confronto corrisponde ai criteri selezionati.
                   </td>
                 </tr>
@@ -396,12 +396,14 @@ function ComparisonsContent() {
                 rows.map((c) => (
                   <tr
                     key={c.comparison_id}
-                    className="transition-colors hover:bg-[var(--color-surface-hover)]"
+                    onClick={() => router.push(`/comparisons/${c.comparison_id}`)}
+                    className="group cursor-pointer transition-colors hover:bg-[var(--color-surface-hover)]"
                   >
                     <td className="px-4 py-3 font-mono font-semibold text-[var(--color-ink-primary)] whitespace-nowrap">
                       <Link
                         href={`/comparisons/${c.comparison_id}`}
-                        className="hover:text-[var(--color-brand)]"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex min-h-6 items-center hover:text-[var(--color-brand)]"
                       >
                         {c.purchase_order_number ?? "PO ND"}
                       </Link>
@@ -415,23 +417,13 @@ function ComparisonsContent() {
                     <td className="px-4 py-3 whitespace-nowrap">
                       <StatusBadge status={c.status} scope="document" />
                     </td>
-                    {useServer ? (
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <Badge
-                          variant={
-                            c.review_status === "CONFIRMED"
-                              ? "success"
-                              : c.review_status === "DISPUTED"
-                                ? "danger"
-                                : c.review_status === "NEEDS_INFO"
-                                  ? "warning"
-                                  : "neutral"
-                          }
-                        >
-                          {REVIEW_STATUS_LABELS[c.review_status ?? "PENDING"] ?? "In attesa"}
-                        </Badge>
-                      </td>
-                    ) : null}
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      {c.review_status ? (
+                        <ReviewDecisionTag decision={c.review_status} />
+                      ) : (
+                        <span className="text-[var(--color-ink-muted)]">—</span>
+                      )}
+                    </td>
                     <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">
                       <span className="font-semibold text-[var(--color-ink-primary)]">
                         {c.total_lines}
@@ -457,7 +449,8 @@ function ComparisonsContent() {
                     <td className="px-4 py-3 text-right whitespace-nowrap">
                       <Link
                         href={`/comparisons/${c.comparison_id}`}
-                        className="inline-flex items-center gap-1 font-medium text-[var(--color-brand)] hover:underline"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex min-h-6 items-center gap-1 rounded px-1.5 font-medium text-[var(--color-brand)] hover:bg-[var(--color-brand-soft)]"
                       >
                         Ispeziona
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

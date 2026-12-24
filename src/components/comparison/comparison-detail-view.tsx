@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { ComparisonLinesTable } from "@/components/comparison/comparison-lines-table";
 import { LineInspectorDrawer } from "@/components/comparison/line-inspector-drawer";
+import { ReviewDecisionTag } from "@/components/dashboard/review-decision-tag";
 import { DemoDataNotice } from "@/components/status/demo-data-notice";
 import { SeverityBadge, StatusBadge } from "@/components/status/status-badge";
 import { Alert } from "@/components/ui/alert";
@@ -35,6 +36,7 @@ import {
   REVIEW_STATUS_LABELS,
   sanitizeDownloadFilename,
 } from "@/lib/presentation/formatters";
+import { resolveReviewDecision } from "@/lib/presentation/review-state";
 import { useApp } from "@/lib/state/app-context";
 import type {
   ComparisonLine,
@@ -214,7 +216,7 @@ export function ComparisonDetailView({ comparison, source }: ComparisonDetailVie
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/comparisons"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-ink-secondary)] hover:text-[var(--color-ink-primary)]"
+          className="inline-flex min-h-6 items-center gap-1.5 rounded px-1 text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink-primary)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Torna allo storico confronti
@@ -249,6 +251,14 @@ export function ComparisonDetailView({ comparison, source }: ComparisonDetailVie
                   Conferma <span className="font-mono">{coLabel}</span>
                 </h1>
                 <StatusBadge status={comparison.status} scope="document" />
+                {source === "demo" ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-border-default)] bg-[var(--color-surface-subtle)] px-2 py-0.5 text-xs">
+                    <span className="text-[var(--color-ink-muted)]">Revisione demo:</span>
+                    <ReviewDecisionTag
+                      decision={resolveReviewDecision(comparison.comparison_id, "demo", null) ?? "PENDING"}
+                    />
+                  </span>
+                ) : null}
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--color-ink-secondary)]">

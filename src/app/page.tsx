@@ -673,7 +673,7 @@ export default function LandingPage() {
         {/* 11. CTA FINALE */}
         <section className="pb-16 lg:pb-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-2xl border border-[var(--color-inverse)] bg-[var(--color-inverse)] px-6 py-12 text-white sm:px-12">
+            <div className="rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-inverse)] px-6 py-12 text-white shadow-[var(--shadow-elevated)] sm:px-12">
               <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">
                   <h2 className="text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
@@ -681,7 +681,7 @@ export default function LandingPage() {
                   </h2>
                   <p className="mt-2 text-sm text-slate-300">
                     Avvia la demo guidata con i tre scenari dimostrativi oppure collega il tuo
-                    backend locale sulla porta 18311 per testare documenti reali.
+                    backend locale API v1 per testare documenti reali.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">

@@ -242,9 +242,16 @@ export default function PilotConsolePage() {
   if (mode === "demo") {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[var(--color-ink-primary)]">
-          Console Pilot (RC 0.3.1)
-        </h1>
+        <div>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[var(--color-ink-primary)]">
+            Console Pilot (RC 0.3.1)
+          </h1>
+          <p className="mt-1 text-sm text-[var(--color-ink-secondary)]">
+            Governo locale, sicurezza crittografica, retention e audit trail per l&apos;installazione
+            pilota supervisionata.
+          </p>
+        </div>
+
         <Alert variant="warning" title="Attiva la Modalità Pilot per accedere ai controlli">
           <p>
             Sei attualmente in <strong>Modalità Demo</strong> (dati sintetici). Per configurare
@@ -262,6 +269,48 @@ export default function PilotConsolePage() {
             Passa a Modalità Pilot
           </Button>
         </Alert>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <KeyRound className="h-4 w-4 text-[var(--color-brand)]" aria-hidden="true" />
+                Sicurezza e cifratura locale
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-xs leading-5 text-[var(--color-ink-secondary)]">
+              Autenticazione locale con hash Scrypt (RFC 7914), cookie HttpOnly SameSite=Strict,
+              protezione CSRF e database SQLite cifrato a riposo con AES-256-GCM su loopback locale.
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Database className="h-4 w-4 text-[var(--color-brand)]" aria-hidden="true" />
+                Retention e backup cifrati
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-xs leading-5 text-[var(--color-ink-secondary)]">
+              Politica di conservazione configurabile (1–3.650 giorni), pulizia con compattazione
+              VACUUM e archivi portabili <code className="font-mono">.revora-backup</code> con
+              verifica di integrità e copia di sicurezza pre-ripristino.
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-[var(--color-success)]" aria-hidden="true" />
+                Supervisione umana e audit trail
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-xs leading-5 text-[var(--color-ink-secondary)]">
+              Separazione ruoli admin/operator, tracciamento eventi privo di contenuti documentali
+              sensibili e conferma umana obbligatoria: nessuna scrittura automatica su ERP esterni.
+            </CardContent>
+          </Card>
+        </div>
       </div>
     );
   }
