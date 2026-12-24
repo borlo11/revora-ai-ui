@@ -109,7 +109,7 @@ export default function ComparePage() {
       setSubmitError({
         title: "Elaborazione di file reali non disponibile in Modalità Demo",
         message:
-          "Per confrontare documenti reali caricati dal computer è necessario attivare la Modalità Live Locale con il backend attivo sulla porta 18311. Procurement AI non simula risultati fittizi su file caricati dall'utente.",
+          "Per confrontare documenti reali caricati dal computer è necessario attivare la Modalità Live Locale con il backend attivo sulla porta 18311. Revora AI non simula risultati fittizi su file caricati dall'utente.",
         isOffline: backendHealth.state !== "online",
       });
       return;

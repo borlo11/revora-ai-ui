@@ -43,7 +43,7 @@ export default function GuidedDemoPage() {
             <div className="min-w-0 flex-1 max-w-2xl">
               <Badge variant="brand">Accesso demo guidata</Badge>
               <h1 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[var(--color-ink-primary)]">
-                Esplora Procurement AI in modalità guidata.
+                Esplora Revora AI in modalità guidata.
               </h1>
               <p className="mt-2 text-sm leading-6 text-[var(--color-ink-secondary)]">
                 Nessuna registrazione o credenziale richiesta. Scegli se navigare gli scenari

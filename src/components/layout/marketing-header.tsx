@@ -26,7 +26,7 @@ export function MarketingHeader() {
           className="flex items-center gap-2.5 text-[var(--color-ink-primary)] focus-visible:rounded-md"
         >
           <ProcurementMark size={28} />
-          <span className="text-sm font-semibold tracking-[-0.02em]">Procurement AI</span>
+          <span className="text-sm font-semibold tracking-[-0.02em]">Revora AI</span>
           <span className="hidden rounded border border-[var(--color-border-default)] bg-[var(--color-canvas)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-ink-secondary)] sm:inline-block">
             Demo locale
           </span>

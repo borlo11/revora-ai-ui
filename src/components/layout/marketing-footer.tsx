@@ -11,7 +11,7 @@ export function MarketingFooter() {
             <div className="flex items-center gap-2.5">
               <ProcurementMark size={24} />
               <span className="text-sm font-semibold text-[var(--color-ink-primary)]">
-                Procurement AI
+                Revora AI
               </span>
             </div>
             <p className="mt-3 max-w-md text-xs leading-5 text-[var(--color-ink-secondary)]">
@@ -81,7 +81,7 @@ export function MarketingFooter() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--color-border-subtle)] pt-6 text-xs text-[var(--color-ink-muted)] sm:flex-row sm:items-center">
-          <p>Procurement AI · Edizione Dimostrativa Locale v0.2.0</p>
+          <p>Revora AI · Edizione Dimostrativa Locale v0.2.0</p>
           <p>Lingua interfaccia: Italiano (struttura predisposta per estensione EN)</p>
         </div>
       </div>

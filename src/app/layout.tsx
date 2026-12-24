@@ -1,32 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { AppProvider } from "@/lib/state/app-context";
+import { ThemeProvider, THEME_INIT_SCRIPT } from "@/components/theme/theme-provider";
 import "./globals.css";
 
-const inter = Inter({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Procurement AI — Controllo conferme d'ordine fornitori",
-    template: "%s · Procurement AI",
+    default: "Revora AI — Riconciliazione ordini e conferme fornitori",
+    template: "%s · Revora AI",
   },
   description:
-    "Confronta automaticamente gli ordini di acquisto con le conferme ricevute dai fornitori. Individua differenze di prezzo, quantità e consegna prima che diventino problemi operativi.",
+    "Revora AI confronta ordini di acquisto e conferme d'ordine dei fornitori, evidenzia differenze di prezzo, quantità e consegna con evidenza documentale e revisione umana.",
+  applicationName: "Revora AI",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0d" },
+  ],
 };
 
 export default function RootLayout({
@@ -35,15 +41,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-dvh bg-[var(--color-canvas)] text-[var(--color-ink-primary)] antialiased">
+    <html
+      lang="it"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} bg-[var(--color-canvas)]`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-dvh bg-[var(--color-canvas)] font-sans text-[var(--color-ink-primary)] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-brand)] focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-brand-solid)] focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Vai al contenuto principale
         </a>
-        <AppProvider>{children}</AppProvider>
+        <ThemeProvider>
+          <AppProvider>{children}</AppProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

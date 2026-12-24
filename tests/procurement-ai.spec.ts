@@ -54,7 +54,7 @@ test.describe("Procurement AI — Core Navigation & Landing", () => {
     page.on("pageerror", (e) => errors.push(e.message));
 
     const routes = [
-      { path: "/demo", heading: "Esplora Procurement AI in modalità guidata." },
+      { path: "/demo", heading: "Esplora Revora AI in modalità guidata." },
       { path: "/dashboard", heading: "Panoramica operativa" },
       { path: "/compare", heading: "Nuovo confronto" },
       { path: "/comparisons", heading: "Storico confronti" },

@@ -509,7 +509,7 @@ export function ComparisonLinesTable({
           data-testid="comparison-lines-table"
           className="w-full min-w-[920px] border-collapse text-left text-xs"
         >
-          <thead className="sticky top-0 z-10 bg-[var(--color-canvas)] shadow-[inset_0_-1px_0_#E5E7EB]">
+          <thead className="sticky top-0 z-10 bg-[var(--color-canvas)] shadow-[inset_0_-1px_0_var(--color-border-default)]">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
