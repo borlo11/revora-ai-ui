@@ -24,9 +24,9 @@ export function HeroPreview() {
       {/* Window chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-default)] bg-[var(--color-canvas)] px-4 py-2.5">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#CBD5E1]" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#CBD5E1]" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#CBD5E1]" aria-hidden="true" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-border-strong)]" aria-hidden="true" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-border-strong)]" aria-hidden="true" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-border-strong)]" aria-hidden="true" />
           <span className="ml-2 truncate font-mono text-xs text-[var(--color-ink-secondary)]">
             {data.purchase_order_number} / {data.confirmation_number} · {data.supplier_name}
           </span>

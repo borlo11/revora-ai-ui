@@ -23,7 +23,7 @@ export function SheetContent({
 }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#111827]/30 backdrop-blur-[1px] transition-opacity" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] transition-opacity" />
       <DialogPrimitive.Content
         className={cn(
           "fixed inset-y-0 z-50 flex w-full flex-col bg-[var(--color-surface)] shadow-2xl border-[var(--color-border-default)] focus:outline-none",

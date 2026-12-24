@@ -38,7 +38,7 @@ export interface TranslationDictionary {
 
 export const DICTIONARIES: Record<SupportedLocale, TranslationDictionary> = {
   it: {
-    appName: "Procurement AI",
+    appName: "Revora AI",
     nav: {
       dashboard: "Panoramica",
       compare: "Nuovo confronto",
@@ -68,7 +68,7 @@ export const DICTIONARIES: Record<SupportedLocale, TranslationDictionary> = {
     },
   },
   en: {
-    appName: "Procurement AI",
+    appName: "Revora AI",
     nav: {
       dashboard: "Overview",
       compare: "New comparison",

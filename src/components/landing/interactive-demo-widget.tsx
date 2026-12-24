@@ -42,7 +42,7 @@ export function InteractiveDemoWidget() {
                 className={cn(
                   "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                   active
-                    ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-white"
+                    ? "border-[var(--color-brand)] bg-[var(--color-brand-solid)] text-white"
                     : "border-[var(--color-border-default)] bg-[var(--color-surface)] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink-primary)]"
                 )}
               >

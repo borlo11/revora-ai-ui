@@ -1,55 +1,193 @@
 @import "tailwindcss";
 
-@theme inline {
-  /* Fonts */
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* Core Neutral Surfaces */
-  --color-canvas: #F7F8FA;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #F1F3F7;
-  --color-surface-hover: #F4F6FA;
-
-  /* Typography Colors — WCAG 2.1 AA Verified */
-  --color-ink-primary: #111827;
-  --color-ink-secondary: #526075;
-  --color-ink-muted: #64748B;
-
-  /* Hairline Borders */
-  --color-border-default: #E5E7EB;
-  --color-border-subtle: #EEF0F4;
-  --color-border-strong: #CBD5E1;
-
-  /* Brand */
-  --color-brand: #2457E6;
-  --color-brand-hover: #1D46BD;
-  --color-brand-soft: #EEF3FE;
-  --color-brand-border: #C7D7FE;
-
-  /* Semantic Status — Foreground calibrated >= 4.5:1 on both white & tinted surfaces */
-  --color-success: #16835D;
-  --color-success-fg: #11694A;
-  --color-success-bg: #ECFDF5;
-  --color-success-border: #A7F3D0;
-
-  --color-warning: #B76B08;
-  --color-warning-fg: #9A5804;
-  --color-warning-bg: #FFFBEB;
-  --color-warning-border: #FDE68A;
-
-  --color-danger: #C93636;
-  --color-danger-fg: #B42323;
-  --color-danger-bg: #FEF2F2;
-  --color-danger-border: #FECACA;
-
-  --color-info-fg: #1E40AF;
-  --color-info-bg: #EFF6FF;
-  --color-info-border: #BFDBFE;
-}
+/*
+ * Revora AI design system.
+ * Raw tokens live on :root / .dark as --color-* (consumed across the app via var()).
+ * @theme inline exposes short utility aliases (bg-panel, text-fg-2, border-line, ...).
+ */
 
 :root {
   color-scheme: light;
+
+  --color-canvas: #f6f6f7;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f1f3;
+  --color-surface-hover: #f7f7f9;
+  --color-surface-raised: #ffffff;
+
+  --color-ink-primary: #17171c;
+  --color-ink-secondary: #52525c;
+  --color-ink-muted: #6e6e78;
+
+  --color-border-default: #e4e4e8;
+  --color-border-subtle: #ececef;
+  --color-border-strong: #d2d2d8;
+
+  --color-brand: #4b45d6;
+  --color-brand-solid: #4b45d6;
+  --color-brand-hover: #3e38bf;
+  --color-brand-soft: #efeefc;
+  --color-brand-border: #d4d2f7;
+  --color-on-brand: #ffffff;
+
+  --color-inverse: #17171c;
+  --color-inverse-hover: #2a2a31;
+
+  --color-success: #16a34a;
+  --color-success-fg: #15703b;
+  --color-success-bg: #f0faf3;
+  --color-success-border: #c3ebd0;
+
+  --color-warning: #d97706;
+  --color-warning-fg: #9a4a06;
+  --color-warning-bg: #fef8ec;
+  --color-warning-border: #f6dfae;
+
+  --color-danger: #dc2626;
+  --color-danger-fg: #b32020;
+  --color-danger-bg: #fdf2f2;
+  --color-danger-border: #f5caca;
+
+  --color-info-fg: #3e38bf;
+  --color-info-bg: #efeefc;
+  --color-info-border: #d4d2f7;
+
+  --color-chart-grid: #ececef;
+  --shadow-elevated: 0 1px 2px rgb(23 23 28 / 0.04), 0 8px 24px -8px rgb(23 23 28 / 0.12);
+  --shadow-hairline: 0 1px 0 rgb(23 23 28 / 0.03);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-canvas: #0b0b0d;
+  --color-surface: #111114;
+  --color-surface-subtle: #17171b;
+  --color-surface-hover: #16161a;
+  --color-surface-raised: #18181c;
+
+  --color-ink-primary: #ececf0;
+  --color-ink-secondary: #a3a3ad;
+  --color-ink-muted: #8a8a95;
+
+  --color-border-default: #24242a;
+  --color-border-subtle: #1c1c21;
+  --color-border-strong: #33333b;
+
+  --color-brand: #8f8bff;
+  --color-brand-solid: #5751e3;
+  --color-brand-hover: #6963ee;
+  --color-brand-soft: #1a1930;
+  --color-brand-border: #2f2c5e;
+  --color-on-brand: #ffffff;
+
+  --color-inverse: #1d1d23;
+  --color-inverse-hover: #26262e;
+
+  --color-success: #22c55e;
+  --color-success-fg: #5fd98d;
+  --color-success-bg: #0e1c14;
+  --color-success-border: #1d4029;
+
+  --color-warning: #f59e0b;
+  --color-warning-fg: #f3bd5a;
+  --color-warning-bg: #1e1709;
+  --color-warning-border: #463314;
+
+  --color-danger: #ef4444;
+  --color-danger-fg: #f58a8a;
+  --color-danger-bg: #210f10;
+  --color-danger-border: #4a1f21;
+
+  --color-info-fg: #a9a6ff;
+  --color-info-bg: #1a1930;
+  --color-info-border: #2f2c5e;
+
+  --color-chart-grid: #1f1f25;
+  --shadow-elevated: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
+  --shadow-hairline: 0 1px 0 rgb(255 255 255 / 0.02);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-app: var(--color-canvas);
+  --color-panel: var(--color-surface);
+  --color-panel-2: var(--color-surface-subtle);
+  --color-panel-hover: var(--color-surface-hover);
+  --color-raised: var(--color-surface-raised);
+
+  --color-fg: var(--color-ink-primary);
+  --color-fg-2: var(--color-ink-secondary);
+  --color-fg-3: var(--color-ink-muted);
+
+  --color-line: var(--color-border-default);
+  --color-line-2: var(--color-border-subtle);
+  --color-line-strong: var(--color-border-strong);
+
+  --color-accent: var(--color-brand);
+  --color-accent-solid: var(--color-brand-solid);
+  --color-accent-hover: var(--color-brand-hover);
+  --color-accent-soft: var(--color-brand-soft);
+  --color-accent-line: var(--color-brand-border);
+  --color-on-accent: var(--color-on-brand);
+
+  --color-inv: var(--color-inverse);
+  --color-inv-hover: var(--color-inverse-hover);
+
+  --color-ok: var(--color-success);
+  --color-ok-fg: var(--color-success-fg);
+  --color-ok-bg: var(--color-success-bg);
+  --color-ok-line: var(--color-success-border);
+
+  --color-warn: var(--color-warning);
+  --color-warn-fg: var(--color-warning-fg);
+  --color-warn-bg: var(--color-warning-bg);
+  --color-warn-line: var(--color-warning-border);
+
+  --color-bad: var(--color-danger);
+  --color-bad-fg: var(--color-danger-fg);
+  --color-bad-bg: var(--color-danger-bg);
+  --color-bad-line: var(--color-danger-border);
+
+  --shadow-elev: var(--shadow-elevated);
+  --shadow-hair: var(--shadow-hairline);
+
+  --animate-fade-up: fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 240ms ease-out both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
 }
 
 @layer base {
@@ -57,10 +195,10 @@
     background-color: var(--color-canvas);
     color: var(--color-ink-primary);
     font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    scroll-behavior: smooth;
   }
 
   body {
@@ -70,22 +208,35 @@
     overflow-x: clip;
   }
 
-  /* Accessible visible focus indicator everywhere */
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-brand) 28%, transparent);
+  }
+
   *:focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 
-  /* Tabular numerals helper for data cells, prices, quantities & metrics */
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Custom hairline scrollbars for dense data tables */
+@utility skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-subtle) 0%,
+    var(--color-border-subtle) 50%,
+    var(--color-surface-subtle) 100%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 4px;
+}
+
 .table-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #CBD5E1 transparent;
+  scrollbar-color: var(--color-border-strong) transparent;
 }
 
 .table-scroll::-webkit-scrollbar {
@@ -98,20 +249,11 @@
 }
 
 .table-scroll::-webkit-scrollbar-thumb {
-  background-color: #CBD5E1;
+  background-color: var(--color-border-strong);
   border-radius: 9999px;
 }
 
-.table-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #94A3B8;
-}
-
-/* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

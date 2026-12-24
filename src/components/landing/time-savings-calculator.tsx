@@ -131,7 +131,7 @@ export function TimeSavingsCalculator() {
         </CardContent>
       </Card>
 
-      <Card className="lg:col-span-5 bg-[var(--color-ink-primary)] text-white border-[var(--color-ink-primary)]">
+      <Card className="lg:col-span-5 bg-[var(--color-inverse)] text-white border-[var(--color-inverse)]">
         <CardContent className="flex h-full flex-col justify-between p-6">
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-slate-300">

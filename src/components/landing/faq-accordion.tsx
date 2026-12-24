@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
     id: "q2",
     question: "Il software approva automaticamente gli ordini o modifica il gestionale?",
     answer:
-      "No. Procurement AI evidenzia le differenze riga per riga e segnala i campi ambigui o mancanti, ma la decisione finale rimane sempre all'operatore acquisti o amministrativo.",
+      "No. Revora AI evidenzia le differenze riga per riga e segnala i campi ambigui o mancanti, ma la decisione finale rimane sempre all'operatore acquisti o amministrativo.",
   },
   {
     id: "q3",
