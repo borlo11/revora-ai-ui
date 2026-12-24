@@ -37,14 +37,21 @@ export function ActivityTimeline({ events }: { events: ActivityEvent[] }) {
                   <p className="text-[13px] leading-snug text-fg">
                     <span className="font-medium">{e.actor}</span>{" "}
                     <span className="text-fg-2">· {meta.verb}</span>
-                    {decision ? <span className={cn("font-medium", decision.text)}> · {decision.label}</span> : null}
+                    {decision ? (
+                      <span className={cn("font-medium", decision.text)}> · {decision.label}</span>
+                    ) : null}
                   </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-fg-2">{e.detail}</p>
                   <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] text-fg-3">
-                    <Link href={`/comparisons/${e.comparisonId}`} className="font-mono hover:text-fg">
+                    <Link
+                      href={`/comparisons/${e.comparisonId}`}
+                      className="inline-flex min-h-6 items-center font-mono text-fg-2 transition-colors hover:text-accent"
+                    >
                       {e.label}
                     </Link>
-                    <time dateTime={e.at}>{formatDateTime(e.at)}</time>
+                    <time dateTime={e.at} className="tabular-nums">
+                      {formatDateTime(e.at)}
+                    </time>
                   </p>
                 </div>
               </li>

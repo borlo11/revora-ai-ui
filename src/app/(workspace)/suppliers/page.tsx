@@ -292,7 +292,7 @@ export default function SuppliersPage() {
                     <td className="px-4 py-3.5 text-right whitespace-nowrap">
                       <Link
                         href={`/comparisons/${sup.lastComparisonId}`}
-                        className="inline-flex items-center gap-1 font-medium text-[var(--color-brand)] hover:underline"
+                        className="inline-flex min-h-6 items-center gap-1 rounded px-1.5 font-medium text-[var(--color-brand)] hover:bg-[var(--color-brand-soft)]"
                       >
                         {formatIsoDate(sup.lastDocumentDate)}
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

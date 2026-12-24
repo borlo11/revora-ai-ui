@@ -31,7 +31,7 @@ export default function DashboardPage() {
             Stato della riconciliazione tra ordini di acquisto e conferme fornitori.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button variant="outline" size="md" asChild>
             <Link href="/comparisons">Storico confronti</Link>
           </Button>
@@ -49,7 +49,7 @@ export default function DashboardPage() {
       ) : backendHealth.state === "offline" ? (
         <BackendOfflinePanel
           title={`Backend locale non connesso (${mode === "pilot" ? "Modalità Pilot" : "Modalità Live Locale"})`}
-          description="La dashboard è collegata al backend API v1 sulla porta 18311, ma il servizio non risponde. Avvia il backend locale oppure seleziona la Modalità Demo per esplorare i dati dimostrativi."
+          description={`La dashboard è collegata al backend API v1 (${backendHealth.url}), ma il servizio non risponde. Avvia il backend locale oppure seleziona la Modalità Demo per esplorare i dati dimostrativi.`}
         />
       ) : mode === "pilot" ? (
         <Alert variant="info" title="Modalità Pilot attiva — Dati reali cifrati in SQLite">
@@ -60,11 +60,13 @@ export default function DashboardPage() {
 
       <ReconciliationLedger {...metrics} loading={serverLoading && !useServer} />
 
-      <div className="grid gap-6 xl:grid-cols-3">
-        <div className="min-w-0 xl:col-span-2">
+      <div className="grid gap-6 min-[1380px]:grid-cols-12">
+        <div className="min-w-0 min-[1380px]:col-span-8">
           <RecentComparisonsTable rows={metrics.rows} loading={serverLoading} />
         </div>
-        <ReviewQueue items={reviewQueue} />
+        <div className="min-w-0 min-[1380px]:col-span-4">
+          <ReviewQueue items={reviewQueue} totalOpenCount={metrics.openReviewCount} />
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">

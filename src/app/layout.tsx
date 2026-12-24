@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppProvider } from "@/lib/state/app-context";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/components/theme/theme-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -57,7 +58,9 @@ export default function RootLayout({
           Vai al contenuto principale
         </a>
         <ThemeProvider>
-          <AppProvider>{children}</AppProvider>
+          <TooltipProvider>
+            <AppProvider>{children}</AppProvider>
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

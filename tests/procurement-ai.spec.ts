@@ -59,6 +59,8 @@ test.describe("Procurement AI — Core Navigation & Landing", () => {
       { path: "/compare", heading: "Nuovo confronto" },
       { path: "/comparisons", heading: "Storico confronti" },
       { path: "/comparisons/cmp_001", heading: /PO-2026-001/ },
+      { path: "/review", heading: "Revisione operatore" },
+      { path: "/evidence", heading: "Evidence Explorer" },
       { path: "/suppliers", heading: "Fornitori" },
       { path: "/reports", heading: "Report operativi" },
       { path: "/settings", heading: "Impostazioni locali" },
@@ -296,7 +298,7 @@ test.describe("Procurement AI — Upload Validation & Strict Live/Demo Separatio
 });
 
 test.describe("Procurement AI — Responsive Zero Horizontal Overflow Matrix", () => {
-  const routesToVerify = ["/", "/dashboard", "/compare", "/comparisons/cmp_001"];
+  const routesToVerify = ["/", "/dashboard", "/compare", "/comparisons/cmp_001", "/review", "/evidence", "/reports"];
 
   for (const vp of REQUIRED_VIEWPORTS) {
     test(`no global horizontal overflow at ${vp.name}`, async ({ page }) => {
@@ -315,4 +317,47 @@ test.describe("Procurement AI — Responsive Zero Horizontal Overflow Matrix", (
       }
     });
   }
+});
+
+test.describe("Revora AI — Phase 02N Refinement Invariants", () => {
+  test("keeps sidebar badge, dashboard KPI, review queue, and /review counters strictly consistent", async ({
+    page,
+  }) => {
+    await page.goto("/dashboard?mode=demo");
+
+    const sidebarBadge = (await page.getByTestId("sidebar-review-badge").innerText()).trim();
+    const ledgerOpen = (await page.getByTestId("ledger-open-reviews").innerText()).trim();
+    const queueOpen = (await page.getByTestId("queue-open-count").innerText()).trim();
+
+    expect(sidebarBadge).toBe("4");
+    expect(ledgerOpen).toBe(sidebarBadge);
+    expect(queueOpen).toBe(sidebarBadge);
+
+    // Price variations display PO numbers to distinguish duplicate SKUs across POs
+    const poTags = await page.getByTestId("price-variation-po").allInnerTexts();
+    expect(poTags).toContain("PO-2026-001");
+    expect(poTags).toContain("PO-2026-004");
+
+    // Navigate to /review and confirm matching open count + non-empty Approved tab
+    await page.goto("/review?mode=demo");
+    await expect(page.getByTestId("review-page-open-count")).toHaveText(sidebarBadge);
+    await page.getByTestId("review-filter-CONFIRMED").click();
+    await expect(page.getByText("PO-2026-002")).toBeVisible();
+  });
+
+  test("switches light/dark themes cleanly across marketing and workspace pages", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByTestId("marketing-theme-toggle").click();
+    const isDarkAfterToggle = await page.evaluate(() =>
+      document.documentElement.classList.contains("dark")
+    );
+
+    await page.goto("/reports?mode=demo");
+    const persistedDark = await page.evaluate(() =>
+      document.documentElement.classList.contains("dark")
+    );
+    expect(persistedDark).toBe(isDarkAfterToggle);
+  });
 });

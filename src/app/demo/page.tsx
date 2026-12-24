@@ -104,7 +104,7 @@ export default function GuidedDemoPage() {
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="flex items-center gap-2">
                     <Server className="h-4 w-4 text-[var(--color-brand)]" aria-hidden="true" />
-                    Modalità Live Locale (Porta 18311)
+                    Modalità Live Locale (API v1)
                   </CardTitle>
                   <Badge
                     variant={

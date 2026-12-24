@@ -16,7 +16,7 @@ const TONE_BAR: Record<AnomalyBreakdownDatum["tone"], string> = {
 
 const SEVERITY_BAR: Record<AnomalySeverity, string> = {
   CRITICAL: "bg-bad",
-  HIGH: "bg-bad/70",
+  HIGH: "bg-bad/75",
   MEDIUM: "bg-warn",
   LOW: "bg-accent",
   INFO: "bg-line-strong",
@@ -31,7 +31,7 @@ function Bars({ items }: { items: { key: string; label: string; count: number; b
         <li key={item.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5">
           <span className="truncate text-[13px] text-fg-2">{item.label}</span>
           <span className="font-mono text-xs tabular-nums text-fg">
-            {item.count}
+            <span className="font-medium">{item.count}</span>
             <span className="ml-1.5 text-fg-3">{total ? Math.round((item.count / total) * 100) : 0}%</span>
           </span>
           <span className="col-span-2 h-1.5 overflow-hidden rounded-full bg-panel-2" aria-hidden="true">
@@ -56,7 +56,9 @@ export function DiscrepancyBreakdown({
   const [view, setView] = useState<"type" | "severity">("type");
   const activeView = bySeverity ? view : "type";
 
-  const typeItems = byType.slice(0, 7).map((d) => ({ key: d.code, label: d.label, count: d.count, bar: TONE_BAR[d.tone] }));
+  const typeItems = byType
+    .slice(0, 7)
+    .map((d) => ({ key: d.code, label: d.label, count: d.count, bar: TONE_BAR[d.tone] }));
   const severityItems = bySeverity
     ? SEVERITY_ORDER.filter((s) => bySeverity[s] > 0).map((s) => ({
         key: s,
@@ -75,7 +77,11 @@ export function DiscrepancyBreakdown({
       description="Anomalie rilevate su tutte le righe"
       action={
         bySeverity ? (
-          <div role="tablist" aria-label="Vista ripartizione" className="flex rounded-md border border-line-2 bg-panel-2 p-0.5">
+          <div
+            role="tablist"
+            aria-label="Vista ripartizione"
+            className="flex rounded-md border border-line-2 bg-panel-2 p-0.5"
+          >
             {(
               [
                 ["type", "Tipo"],
@@ -89,8 +95,10 @@ export function DiscrepancyBreakdown({
                 aria-selected={activeView === key}
                 onClick={() => setView(key)}
                 className={cn(
-                  "cursor-pointer rounded px-2 py-0.5 text-[11px] font-medium transition-colors",
-                  activeView === key ? "bg-panel text-fg shadow-hair ring-1 ring-line" : "text-fg-2 hover:text-fg"
+                  "inline-flex min-h-6 cursor-pointer items-center rounded px-2.5 text-[11px] font-medium transition-colors",
+                  activeView === key
+                    ? "bg-panel text-fg shadow-hair ring-1 ring-line"
+                    : "text-fg-2 hover:text-fg"
                 )}
               >
                 {label}
@@ -100,7 +108,11 @@ export function DiscrepancyBreakdown({
         ) : null
       }
     >
-      {items.length === 0 ? <PanelEmpty title="Nessuna anomalia">Tutte le righe analizzate sono conformi.</PanelEmpty> : <Bars items={items} />}
+      {items.length === 0 ? (
+        <PanelEmpty title="Nessuna anomalia">Tutte le righe analizzate sono conformi.</PanelEmpty>
+      ) : (
+        <Bars items={items} />
+      )}
     </Panel>
   );
 }

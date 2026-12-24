@@ -17,7 +17,10 @@ export function SupplierPerformance({ suppliers }: { suppliers: SupplierPerf[] }
       title="Affidabilità fornitori"
       description="Righe confermate senza differenze"
       action={
-        <Link href="/suppliers" className="text-xs font-medium text-fg-2 hover:text-fg">
+        <Link
+          href="/suppliers"
+          className="inline-flex min-h-6 items-center rounded px-1.5 text-xs font-medium text-fg-2 transition-colors hover:bg-panel-2 hover:text-fg"
+        >
           Tutti
         </Link>
       }
@@ -28,24 +31,40 @@ export function SupplierPerformance({ suppliers }: { suppliers: SupplierPerf[] }
         <ul className="divide-y divide-line-2">
           {suppliers.map((s) => {
             const tone = s.conformity != null ? rateTone(s.conformity) : null;
+            const href = s.latestId ? `/comparisons/${s.latestId}` : "/suppliers";
             return (
-              <li key={s.name} className="flex flex-col gap-2 px-4 py-3 sm:px-5">
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="truncate text-[13px] font-medium text-fg">{s.name}</span>
+              <li key={s.name}>
+                <Link
+                  href={href}
+                  className="group flex flex-col gap-2 px-4 py-3 transition-colors hover:bg-panel-hover sm:px-5"
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="truncate text-[13px] font-medium text-fg transition-colors group-hover:text-accent">
+                      {s.name}
+                    </span>
+                    {s.conformity != null && tone ? (
+                      <span className={cn("font-mono text-xs font-semibold tabular-nums", tone.text)}>
+                        {s.conformity}%
+                      </span>
+                    ) : (
+                      <span className="font-mono text-xs tabular-nums text-fg-2">
+                        {s.anomalies} {s.anomalies === 1 ? "anomalia" : "anomalie"}
+                      </span>
+                    )}
+                  </div>
                   {s.conformity != null && tone ? (
-                    <span className={cn("font-mono text-xs font-medium tabular-nums", tone.text)}>{s.conformity}%</span>
-                  ) : (
-                    <span className="font-mono text-xs tabular-nums text-fg-2">{s.anomalies} anomalie</span>
-                  )}
-                </div>
-                {s.conformity != null && tone ? (
-                  <span className="h-1 overflow-hidden rounded-full bg-panel-2" aria-hidden="true">
-                    <span className={cn("block h-full rounded-full", tone.bar)} style={{ width: `${s.conformity}%` }} />
+                    <span className="h-1.5 overflow-hidden rounded-full bg-panel-2" aria-hidden="true">
+                      <span
+                        className={cn("block h-full rounded-full transition-[width] duration-500", tone.bar)}
+                        style={{ width: `${s.conformity}%` }}
+                      />
+                    </span>
+                  ) : null}
+                  <span className="text-[11px] text-fg-3">
+                    {s.comparisons} {s.comparisons === 1 ? "confronto" : "confronti"} · {s.anomalies}{" "}
+                    {s.anomalies === 1 ? "anomalia" : "anomalie"}
                   </span>
-                ) : null}
-                <span className="text-[11px] text-fg-3">
-                  {s.comparisons} {s.comparisons === 1 ? "confronto" : "confronti"} · {s.anomalies} anomalie
-                </span>
+                </Link>
               </li>
             );
           })}

@@ -6,108 +6,129 @@
  * Revora AI design system.
  * Raw tokens live on :root / .dark as --color-* (consumed across the app via var()).
  * @theme inline exposes short utility aliases (bg-panel, text-fg-2, border-line, ...).
+ * Contrast verified for WCAG 2.2 AA (>= 4.5:1 normal text, >= 3:1 UI/large text).
  */
 
 :root {
   color-scheme: light;
 
-  --color-canvas: #f6f6f7;
+  --color-canvas: #f6f6f8;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f1f1f3;
-  --color-surface-hover: #f7f7f9;
+  --color-surface-subtle: #f0f0f3;
+  --color-surface-hover: #f7f7fa;
   --color-surface-raised: #ffffff;
 
-  --color-ink-primary: #17171c;
-  --color-ink-secondary: #52525c;
-  --color-ink-muted: #6e6e78;
+  --color-ink-primary: #141419;
+  --color-ink-secondary: #4a4a55;
+  --color-ink-muted: #5f5f6b;
 
-  --color-border-default: #e4e4e8;
-  --color-border-subtle: #ececef;
-  --color-border-strong: #d2d2d8;
+  --color-border-default: #e2e2e8;
+  --color-border-subtle: #ececf0;
+  --color-border-strong: #cdced6;
 
   --color-brand: #4b45d6;
   --color-brand-solid: #4b45d6;
   --color-brand-hover: #3e38bf;
-  --color-brand-soft: #efeefc;
-  --color-brand-border: #d4d2f7;
+  --color-brand-soft: #efeffd;
+  --color-brand-border: #d0cef7;
   --color-on-brand: #ffffff;
 
-  --color-inverse: #17171c;
-  --color-inverse-hover: #2a2a31;
+  --color-inverse: #14141a;
+  --color-inverse-hover: #24242d;
 
   --color-success: #16a34a;
-  --color-success-fg: #15703b;
-  --color-success-bg: #f0faf3;
-  --color-success-border: #c3ebd0;
+  --color-success-fg: #146c38;
+  --color-success-bg: #eefaf2;
+  --color-success-border: #bfe8cd;
 
   --color-warning: #d97706;
-  --color-warning-fg: #9a4a06;
-  --color-warning-bg: #fef8ec;
-  --color-warning-border: #f6dfae;
+  --color-warning-fg: #924606;
+  --color-warning-bg: #fef7ea;
+  --color-warning-border: #f4dba6;
 
   --color-danger: #dc2626;
-  --color-danger-fg: #b32020;
-  --color-danger-bg: #fdf2f2;
-  --color-danger-border: #f5caca;
+  --color-danger-fg: #b01e1e;
+  --color-danger-bg: #fdf1f1;
+  --color-danger-border: #f3c4c4;
 
-  --color-info-fg: #3e38bf;
-  --color-info-bg: #efeefc;
-  --color-info-border: #d4d2f7;
+  --color-info-fg: #3b35bc;
+  --color-info-bg: #efeffd;
+  --color-info-border: #d0cef7;
 
-  --color-chart-grid: #ececef;
-  --shadow-elevated: 0 1px 2px rgb(23 23 28 / 0.04), 0 8px 24px -8px rgb(23 23 28 / 0.12);
-  --shadow-hairline: 0 1px 0 rgb(23 23 28 / 0.03);
+  /* Recharts & data visualization tokens */
+  --color-chart-grid: #e8e8ee;
+  --color-chart-axis: #5c5c68;
+  --color-chart-label: #1c1c24;
+  --color-chart-cursor: rgba(75, 69, 214, 0.06);
+  --color-chart-danger: #d12f2f;
+  --color-chart-warning: #c87008;
+  --color-chart-brand: #4b45d6;
+  --color-chart-tooltip-bg: #ffffff;
+  --color-chart-tooltip-border: #dadce5;
+
+  --shadow-elevated: 0 1px 2px rgb(20 20 25 / 0.05), 0 10px 28px -10px rgb(20 20 25 / 0.14);
+  --shadow-hairline: 0 1px 0 rgb(20 20 25 / 0.03), 0 1px 2px rgb(20 20 25 / 0.03);
 }
 
 .dark {
   color-scheme: dark;
 
-  --color-canvas: #0b0b0d;
-  --color-surface: #111114;
-  --color-surface-subtle: #17171b;
-  --color-surface-hover: #16161a;
-  --color-surface-raised: #18181c;
+  --color-canvas: #0a0a0d;
+  --color-surface: #111115;
+  --color-surface-subtle: #18181e;
+  --color-surface-hover: #1b1b22;
+  --color-surface-raised: #1a1a21;
 
-  --color-ink-primary: #ececf0;
-  --color-ink-secondary: #a3a3ad;
-  --color-ink-muted: #8a8a95;
+  --color-ink-primary: #f1f1f5;
+  --color-ink-secondary: #a8a8b4;
+  --color-ink-muted: #9393a1;
 
-  --color-border-default: #24242a;
-  --color-border-subtle: #1c1c21;
-  --color-border-strong: #33333b;
+  --color-border-default: #26262f;
+  --color-border-subtle: #1d1d24;
+  --color-border-strong: #383845;
 
-  --color-brand: #8f8bff;
-  --color-brand-solid: #5751e3;
-  --color-brand-hover: #6963ee;
-  --color-brand-soft: #1a1930;
-  --color-brand-border: #2f2c5e;
+  --color-brand: #9591ff;
+  --color-brand-solid: #5b55e6;
+  --color-brand-hover: #6c67f0;
+  --color-brand-soft: #1b1a34;
+  --color-brand-border: #33306b;
   --color-on-brand: #ffffff;
 
-  --color-inverse: #1d1d23;
-  --color-inverse-hover: #26262e;
+  --color-inverse: #171720;
+  --color-inverse-hover: #21212d;
 
   --color-success: #22c55e;
-  --color-success-fg: #5fd98d;
-  --color-success-bg: #0e1c14;
-  --color-success-border: #1d4029;
+  --color-success-fg: #66de93;
+  --color-success-bg: #0e1e15;
+  --color-success-border: #1e462d;
 
   --color-warning: #f59e0b;
-  --color-warning-fg: #f3bd5a;
-  --color-warning-bg: #1e1709;
-  --color-warning-border: #463314;
+  --color-warning-fg: #f5c364;
+  --color-warning-bg: #1f1709;
+  --color-warning-border: #4c3715;
 
   --color-danger: #ef4444;
-  --color-danger-fg: #f58a8a;
-  --color-danger-bg: #210f10;
-  --color-danger-border: #4a1f21;
+  --color-danger-fg: #f79292;
+  --color-danger-bg: #231012;
+  --color-danger-border: #522326;
 
-  --color-info-fg: #a9a6ff;
-  --color-info-bg: #1a1930;
-  --color-info-border: #2f2c5e;
+  --color-info-fg: #b2afff;
+  --color-info-bg: #1b1a34;
+  --color-info-border: #33306b;
 
-  --color-chart-grid: #1f1f25;
-  --shadow-elevated: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
-  --shadow-hairline: 0 1px 0 rgb(255 255 255 / 0.02);
+  /* Recharts & data visualization tokens */
+  --color-chart-grid: #22222b;
+  --color-chart-axis: #9d9dab;
+  --color-chart-label: #e4e4ec;
+  --color-chart-cursor: rgba(149, 145, 255, 0.09);
+  --color-chart-danger: #ef5350;
+  --color-chart-warning: #f0a429;
+  --color-chart-brand: #7b76f7;
+  --color-chart-tooltip-bg: #1a1a22;
+  --color-chart-tooltip-border: #353543;
+
+  --shadow-elevated: 0 1px 2px rgb(0 0 0 / 0.45), 0 14px 36px -12px rgb(0 0 0 / 0.78);
+  --shadow-hairline: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 1px 2px rgb(0 0 0 / 0.28);
 }
 
 @theme inline {
@@ -156,15 +177,15 @@
   --shadow-elev: var(--shadow-elevated);
   --shadow-hair: var(--shadow-hairline);
 
-  --animate-fade-up: fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-in: fade-in 240ms ease-out both;
+  --animate-fade-up: fade-up 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 200ms ease-out both;
   --animate-shimmer: shimmer 1.6s linear infinite;
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -199,6 +220,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -226,12 +248,12 @@
   background: linear-gradient(
     90deg,
     var(--color-surface-subtle) 0%,
-    var(--color-border-subtle) 50%,
+    var(--color-border-default) 50%,
     var(--color-surface-subtle) 100%
   );
   background-size: 200% 100%;
   animation: var(--animate-shimmer);
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .table-scroll {
@@ -253,6 +275,47 @@
   border-radius: 9999px;
 }
 
+.revora-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.revora-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.revora-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: var(--color-brand-solid);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+
+.revora-range::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.revora-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-brand-solid);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -260,5 +323,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

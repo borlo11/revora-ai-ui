@@ -26,7 +26,7 @@ export function InteractiveDemoWidget() {
     : activeComparison.lines;
 
   return (
-    <div className="rounded-2xl border border-[var(--color-border-default)] bg-[var(--color-surface)] shadow-[0_2px_10px_rgba(17,24,39,0.04)] overflow-hidden">
+    <div className="rounded-2xl border border-[var(--color-border-default)] bg-[var(--color-surface)] shadow-[var(--shadow-hairline)] overflow-hidden">
       {/* Top selector bar */}
       <div className="flex flex-col gap-3 border-b border-[var(--color-border-default)] bg-[var(--color-canvas)] px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Scenari dimostrativi">

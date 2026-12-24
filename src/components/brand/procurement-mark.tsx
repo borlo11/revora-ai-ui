@@ -7,8 +7,10 @@ interface MarkProps {
 }
 
 /**
- * Revora mark: two document planes (order + confirmation) that converge on a
- * single reconciled edge — the "verified" corner is the accent.
+ * Revora AI geometric mark:
+ * Two reconciled document vectors converging into an architectural "R" spine
+ * with a high-contrast verification diagonal and precision anchor node.
+ * Theme-adaptive container preserves crisp edge contrast in both light and dark modes.
  */
 export function RevoraMark({ className, size = 28 }: MarkProps) {
   return (
@@ -21,17 +23,51 @@ export function RevoraMark({ className, size = 28 }: MarkProps) {
       aria-hidden="true"
       className={cn("shrink-0", className)}
     >
-      <rect width="32" height="32" rx="8" fill="var(--color-inverse)" />
-      <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="white" strokeOpacity="0.08" />
-      <path d="M9 8.5h8.5a4.5 4.5 0 0 1 0 9H9z" stroke="white" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M9 8.5v15" stroke="white" strokeWidth="2" strokeLinecap="round" />
+      {/* Container plate: obsidian in light mode, elevated indigo-slate in dark mode */}
+      <rect
+        width="32"
+        height="32"
+        rx="8"
+        className="fill-[#14141b] dark:fill-[#1d1c2e]"
+      />
+      <rect
+        x="0.75"
+        y="0.75"
+        width="30.5"
+        height="30.5"
+        rx="7.25"
+        className="stroke-white/10 dark:stroke-[#4a468c]"
+        strokeWidth="1.25"
+      />
+      {/* Left comparison spine (Order document plane) */}
       <path
-        d="M15.5 17.5l4.25 6"
-        stroke="var(--color-brand-solid)"
-        strokeWidth="2.25"
+        d="M9.5 8.75V23.25"
+        stroke="#FFFFFF"
+        strokeWidth="2.15"
         strokeLinecap="round"
       />
-      <circle cx="23.25" cy="23.5" r="1.75" fill="var(--color-brand-solid)" />
+      {/* Converging confirmation loop */}
+      <path
+        d="M9.5 8.75H17.25C19.8734 8.75 22 10.7647 22 13.25C22 15.7353 19.8734 17.75 17.25 17.75H12.25"
+        stroke="#FFFFFF"
+        strokeWidth="2.15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Reconciled verification leg (high-contrast luminous indigo accent) */}
+      <path
+        d="M15.75 17.75L20.5 23.25"
+        className="stroke-[#7c77ff] dark:stroke-[#9e9aff]"
+        strokeWidth="2.35"
+        strokeLinecap="round"
+      />
+      {/* Precision verified anchor dot */}
+      <circle
+        cx="23.5"
+        cy="23.25"
+        r="1.85"
+        className="fill-[#34d399]"
+      />
     </svg>
   );
 }
@@ -45,9 +81,11 @@ export function RevoraLogo({
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <RevoraMark size={size} />
       {showWordmark ? (
-        <span className="text-[15px] font-semibold tracking-[-0.03em] text-[var(--color-ink-primary)]">
-          Revora
-          <span className="ml-1 font-mono text-[11px] font-medium tracking-normal text-[var(--color-ink-muted)]">
+        <span className="inline-flex items-baseline gap-1.5">
+          <span className="text-[15px] font-semibold tracking-[-0.03em] text-[var(--color-ink-primary)]">
+            Revora
+          </span>
+          <span className="rounded border border-[var(--color-border-default)] bg-[var(--color-surface-subtle)] px-1 py-px font-mono text-[10px] font-semibold leading-tight tracking-[0.02em] text-[var(--color-ink-secondary)]">
             AI
           </span>
         </span>
@@ -56,5 +94,5 @@ export function RevoraLogo({
   );
 }
 
-/** Kept for existing imports across marketing pages. */
+/** Kept for backwards-compatible imports across marketing pages. */
 export const ProcurementMark = RevoraMark;

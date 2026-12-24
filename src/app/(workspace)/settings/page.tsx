@@ -6,12 +6,16 @@ import {
   CheckCircle2,
   FlaskConical,
   Globe,
+  Monitor,
+  Moon,
   RefreshCw,
   RotateCcw,
   Server,
   ServerOff,
   ShieldCheck,
+  Sun,
 } from "lucide-react";
+import { useTheme, type ThemePreference } from "@/components/theme/theme-provider";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,6 +36,7 @@ export default function SettingsPage() {
     resetLocalPreferences,
     liveComparisons,
   } = useApp();
+  const { preference: themePreference, setPreference: setThemePreference } = useTheme();
 
   const [urlInput, setUrlInput] = useState(apiBaseUrl);
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
@@ -154,8 +159,8 @@ export default function SettingsPage() {
               {mode === "live" ? <Badge variant="brand">Attiva</Badge> : null}
             </div>
             <p className="mt-2 text-xs leading-5 text-[var(--color-ink-secondary)]">
-              Comunica esclusivamente con il backend locale API v1 su porta 18311 per caricamenti
-              reali, esempi live ed esportazioni Excel.
+              Comunica esclusivamente con il backend locale API v1 configurato ({apiBaseUrl}) per
+              caricamenti reali, esempi live ed esportazioni Excel.
             </p>
             <Button
               type="button"
@@ -323,8 +328,51 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Localization & Local Reset */}
-      <div className="grid gap-6 md:grid-cols-2">
+      {/* Theme, Localization & Local Reset */}
+      <div className="grid gap-6 md:grid-cols-3">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sun className="h-4 w-4 text-[var(--color-brand)]" aria-hidden="true" />
+              Aspetto interfaccia
+            </CardTitle>
+            <CardDescription>
+              Scegli il tema visivo o segui la preferenza del sistema operativo.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2 text-xs">
+            {(
+              [
+                { id: "light" as ThemePreference, label: "Tema chiaro", icon: Sun },
+                { id: "dark" as ThemePreference, label: "Tema scuro", icon: Moon },
+                { id: "system" as ThemePreference, label: "Automatico (sistema)", icon: Monitor },
+              ] as const
+            ).map((opt) => {
+              const Icon = opt.icon;
+              const active = themePreference === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setThemePreference(opt.id)}
+                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-3.5 py-2.5 text-left transition-colors ${
+                    active
+                      ? "border-[var(--color-brand)] bg-[var(--color-brand-soft)]/45 text-[var(--color-ink-primary)] font-semibold"
+                      : "border-[var(--color-border-subtle)] text-[var(--color-ink-secondary)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink-primary)]"
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    {opt.label}
+                  </span>
+                  {active ? <Badge variant="brand">Attivo</Badge> : null}
+                </button>
+              );
+            })}
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">

@@ -3,8 +3,16 @@
 import { useEffect, useMemo, useState } from "react";
 import type { AnomalyBreakdownDatum } from "@/components/dashboard/anomaly-breakdown-chart";
 import { procurementApi } from "@/lib/api/client";
-import { DEMO_REVIEW_EVENTS, DEMO_REVIEW_STATUS, type DemoReviewEvent } from "@/lib/fixtures/demo-review-activity";
+import { DEMO_REVIEW_EVENTS, type DemoReviewEvent } from "@/lib/fixtures/demo-review-activity";
 import { aggregateCurrencyExposures, getAnomalyLabel } from "@/lib/presentation/formatters";
+import {
+  compareReviewPriority,
+  getReviewBreakdownFromServerStats,
+  getReviewBreakdownLocal,
+  isOpenForReview,
+  resolveReviewDecision,
+  type ReviewDecisionBreakdown,
+} from "@/lib/presentation/review-state";
 import { useApp } from "@/lib/state/app-context";
 import type {
   AnomalySeverity,
@@ -40,11 +48,16 @@ export interface SupplierPerf {
 
 export interface PriceVariation {
   comparisonId: string;
+  purchaseOrderNumber: string | null;
+  confirmationNumber: string | null;
   sku: string;
   description: string | null;
   supplier: string | null;
   expected: string | null;
   actual: string | null;
+  unitDelta: string | null;
+  unit: string | null;
+  quantity: string | null;
   percent: number | null;
   currency: string | null;
 }
@@ -93,7 +106,7 @@ export function useDashboardData() {
     let cancelled = false;
     setServerLoading(true);
     procurementApi
-      .listComparisons({ page: 1, pageSize: 8, sortBy: "created_at", sortDir: "desc" }, apiBaseUrl)
+      .listComparisons({ page: 1, pageSize: 25, sortBy: "created_at", sortDir: "desc" }, apiBaseUrl)
       .then((res) => {
         if (!cancelled) setServerData(res);
       })
@@ -115,13 +128,31 @@ export function useDashboardData() {
       const s = serverData.stats;
       const currencies = Object.keys(s.exposures_by_currency);
       const singleCurrency = currencies.length === 1 ? currencies[0]! : null;
+      const reviewBreakdown = getReviewBreakdownFromServerStats(s);
+      const allRows = serverData.items.map<DashboardRow>((item) => ({
+        comparison_id: item.comparison_id,
+        purchase_order_number: item.purchase_order_number,
+        confirmation_number: item.confirmation_number,
+        supplier_name: item.supplier_name,
+        status: item.status,
+        review_status: item.review_status,
+        total_lines: item.summary.total_lines,
+        discrepancy_lines: item.summary.discrepancy_lines,
+        review_lines: item.summary.review_lines,
+        price_exposure: item.summary.price_exposure,
+        currency: item.currency,
+        createdAt: item.created_at,
+      }));
+
       return {
         total: s.total_comparisons,
         matched: s.matched,
         discrepancy: s.discrepancy,
         review: s.review_required,
-        pendingReview: s.pending_review as number | null,
-        confirmedByHuman: s.confirmed_by_human as number | null,
+        openReviewCount: reviewBreakdown.open,
+        reviewBreakdown,
+        pendingReview: reviewBreakdown.pending as number | null,
+        confirmedByHuman: reviewBreakdown.confirmed as number | null,
         exposureMixed: currencies.length > 1,
         exposureCurrency: singleCurrency,
         exposureAmount: singleCurrency ? s.exposures_by_currency[singleCurrency]! : null,
@@ -140,20 +171,8 @@ export function useDashboardData() {
             latestId: sup.last_comparison_id,
           })),
         priceVariations: [] as PriceVariation[],
-        rows: serverData.items.map<DashboardRow>((item) => ({
-          comparison_id: item.comparison_id,
-          purchase_order_number: item.purchase_order_number,
-          confirmation_number: item.confirmation_number,
-          supplier_name: item.supplier_name,
-          status: item.status,
-          review_status: item.review_status,
-          total_lines: item.summary.total_lines,
-          discrepancy_lines: item.summary.discrepancy_lines,
-          review_lines: item.summary.review_lines,
-          price_exposure: item.summary.price_exposure,
-          currency: item.currency,
-          createdAt: item.created_at,
-        })),
+        allRows,
+        rows: allRows.slice(0, 8),
       };
     }
 
@@ -193,11 +212,16 @@ export function useDashboardData() {
             : null);
         priceVariations.push({
           comparisonId: c.comparison_id,
+          purchaseOrderNumber: c.purchase_order_number,
+          confirmationNumber: c.confirmation_number,
           sku: line.sku ?? line.ordered?.sku ?? "—",
           description: line.description,
           supplier: c.supplier_name,
           expected: priceAnom.expected,
           actual: priceAnom.actual,
+          unitDelta: priceAnom.delta ?? line.measures?.unit_price_delta ?? null,
+          unit: line.ordered?.unit ?? line.confirmed?.unit ?? null,
+          quantity: line.confirmed?.quantity ?? line.ordered?.quantity ?? null,
           percent: pct != null && Number.isFinite(Number(pct)) ? Number(pct) : null,
           currency: c.currency,
         });
@@ -224,18 +248,32 @@ export function useDashboardData() {
     }
 
     const agg = aggregateCurrencyExposures(exposureItems);
+    const reviewBreakdown: ReviewDecisionBreakdown = getReviewBreakdownLocal(activeComparisons, mode);
+
+    const allRows = activeComparisons.map<DashboardRow>((rec) => ({
+      comparison_id: rec.data.comparison_id,
+      purchase_order_number: rec.data.purchase_order_number,
+      confirmation_number: rec.data.confirmation_number,
+      supplier_name: rec.data.supplier_name,
+      status: rec.data.status,
+      review_status: resolveReviewDecision(rec.data.comparison_id, mode, null),
+      total_lines: rec.data.summary.total_lines,
+      discrepancy_lines: rec.data.summary.discrepancy_lines,
+      review_lines: rec.data.summary.review_lines,
+      price_exposure: rec.data.summary.price_exposure,
+      currency: rec.data.currency,
+      createdAt: rec.createdAt,
+    }));
 
     return {
       total: activeComparisons.length,
       matched,
       discrepancy,
       review,
-      pendingReview: mode === "demo"
-        ? activeComparisons.filter((r) => (DEMO_REVIEW_STATUS[r.data.comparison_id] ?? "PENDING") === "PENDING" && r.data.status !== "MATCH").length
-        : (null as number | null),
-      confirmedByHuman: mode === "demo"
-        ? activeComparisons.filter((r) => DEMO_REVIEW_STATUS[r.data.comparison_id] === "CONFIRMED").length
-        : (null as number | null),
+      openReviewCount: reviewBreakdown.open,
+      reviewBreakdown,
+      pendingReview: mode === "demo" ? reviewBreakdown.pending : (null as number | null),
+      confirmedByHuman: mode === "demo" ? reviewBreakdown.confirmed : (null as number | null),
       exposureMixed: agg.mixed,
       exposureCurrency: agg.currency,
       exposureAmount: agg.amount,
@@ -252,25 +290,13 @@ export function useDashboardData() {
       priceVariations: priceVariations
         .sort((a, b) => Math.abs(b.percent ?? 0) - Math.abs(a.percent ?? 0))
         .slice(0, 6),
-      rows: activeComparisons.slice(0, 8).map<DashboardRow>((rec) => ({
-        comparison_id: rec.data.comparison_id,
-        purchase_order_number: rec.data.purchase_order_number,
-        confirmation_number: rec.data.confirmation_number,
-        supplier_name: rec.data.supplier_name,
-        status: rec.data.status,
-        review_status: mode === "demo" ? (DEMO_REVIEW_STATUS[rec.data.comparison_id] ?? "PENDING") : null,
-        total_lines: rec.data.summary.total_lines,
-        discrepancy_lines: rec.data.summary.discrepancy_lines,
-        review_lines: rec.data.summary.review_lines,
-        price_exposure: rec.data.summary.price_exposure,
-        currency: rec.data.currency,
-        createdAt: rec.createdAt,
-      })),
+      allRows,
+      rows: allRows.slice(0, 8),
     };
   }, [useServer, serverData, activeComparisons, mode]);
 
   const activity = useMemo<ActivityEvent[]>(() => {
-    const byId = new Map(metrics.rows.map((r) => [r.comparison_id, r]));
+    const byId = new Map(metrics.allRows.map((r) => [r.comparison_id, r]));
     const labelFor = (id: string) => {
       const r = byId.get(id);
       return r ? `${r.purchase_order_number ?? "—"} / ${r.confirmation_number ?? "—"}` : id;
@@ -294,15 +320,16 @@ export function useDashboardData() {
         detail: `${r.discrepancy_lines + r.review_lines} righe da attenzionare su ${r.total_lines}.`,
         label: labelFor(r.comparison_id),
       }));
-  }, [metrics.rows, mode, activeComparisons]);
+  }, [metrics.allRows, metrics.rows, mode, activeComparisons]);
 
   const reviewQueue = useMemo(
     () =>
-      metrics.rows
-        .filter((r) => r.status !== "MATCH" && (r.review_status ?? "PENDING") !== "CONFIRMED")
-        .sort((a, b) => b.discrepancy_lines + b.review_lines - (a.discrepancy_lines + a.review_lines))
+      metrics.allRows
+        .filter((r) => isOpenForReview(r))
+        .slice()
+        .sort(compareReviewPriority)
         .slice(0, 5),
-    [metrics.rows]
+    [metrics.allRows]
   );
 
   return { mode, backendHealth, serverLoading, useServer, metrics, activity, reviewQueue };
